@@ -8,6 +8,66 @@ All Appning endpoints are authenticated using **JWT Bearer tokens** signed local
 
 > This library is an **unofficial fork** of Google’s `google-api-python-client` library and is **maintained independently by Appning**. It is not an official Google product and is provided under the same Apache License 2.0 terms as the upstream project.
 
+## Appning API compatibility
+
+This client is generated from Google's Android Publisher discovery document, so
+it exposes 17 operations under `monetization.onetimeproducts`. Appning
+implements one of them, `batchUpdate`. The other 16 raise `HttpError` with
+status 404.
+
+<!-- BEGIN onetimeproducts-compat -->
+
+**Direct methods on `onetimeproducts`**
+
+| Operation | Client call | Status |
+|---|---|---|
+| `batchUpdate` | `.monetization().onetimeproducts().batchUpdate()` | **Supported** |
+| `batchDelete` | `.monetization().onetimeproducts().batchDelete()` | Not implemented — 404 |
+| `batchGet` | `.monetization().onetimeproducts().batchGet()` | Not implemented — 404 |
+| `delete` | `.monetization().onetimeproducts().delete()` | Not implemented — 404 |
+| `get` | `.monetization().onetimeproducts().get()` | Not implemented — 404 |
+| `list` | `.monetization().onetimeproducts().list()` | Not implemented — 404 |
+| `patch` | `.monetization().onetimeproducts().patch()` | Not implemented — 404 |
+
+**Purchase options** — `.monetization().onetimeproducts().purchaseOptions()`
+
+| Operation | Client call | Status |
+|---|---|---|
+| `purchaseOptions.batchDelete` | `.purchaseOptions().batchDelete()` | Not implemented — 404 |
+| `purchaseOptions.batchUpdateStates` | `.purchaseOptions().batchUpdateStates()` | Not implemented — 404 |
+
+**Offers** — `.monetization().onetimeproducts().purchaseOptions().offers()`
+
+| Operation | Client call | Status |
+|---|---|---|
+| `purchaseOptions.offers.activate` | `.purchaseOptions().offers().activate()` | Not implemented — 404 |
+| `purchaseOptions.offers.batchDelete` | `.purchaseOptions().offers().batchDelete()` | Not implemented — 404 |
+| `purchaseOptions.offers.batchGet` | `.purchaseOptions().offers().batchGet()` | Not implemented — 404 |
+| `purchaseOptions.offers.batchUpdate` | `.purchaseOptions().offers().batchUpdate()` | Not implemented — 404 |
+| `purchaseOptions.offers.batchUpdateStates` | `.purchaseOptions().offers().batchUpdateStates()` | Not implemented — 404 |
+| `purchaseOptions.offers.cancel` | `.purchaseOptions().offers().cancel()` | Not implemented — 404 |
+| `purchaseOptions.offers.deactivate` | `.purchaseOptions().offers().deactivate()` | Not implemented — 404 |
+| `purchaseOptions.offers.list` | `.purchaseOptions().offers().list()` | Not implemented — 404 |
+
+<!-- END onetimeproducts-compat -->
+
+Notes:
+
+- A 404 from one of the operations marked "Not implemented" means Appning does
+  not implement that operation. It does not mean the package name is wrong or
+  that you lack permission.
+- `purchaseOptions` is accepted only as a field in the `batchUpdate` request
+  body. Do not call `purchaseOptions()` or `offers()` as resources.
+- The client also generates `list_next()` helpers for `list` and
+  `purchaseOptions.offers.list`. Neither works, because Appning does not
+  implement either `list` operation.
+
+The API reference is on the [Appning Developer Portal](https://developers.appning.com)
+(sign-in required), under **API Documentation → Appning → Android Publisher →
+[`monetization.onetimeproducts`](https://developers.appning.com/api-documentation/docs/appning/android-publisher/monetization.onetimeproducts/monetization.onetimeproducts.md)**.
+If the portal and this table disagree, the portal is correct. Please open an
+issue so the table can be fixed.
+
 ## Requirements
 
 - [Python 3.7 or higher](https://www.python.org/)
@@ -90,7 +150,7 @@ if data.get('clientId'):
     cred_kwargs['client_id'] = data['clientId']
 credentials = JwtBearerCredentials(**cred_kwargs)
 
-custom_endpoint = 'https://product.faa.faurecia-aptoide.com/api/8.20200601/'
+custom_endpoint = 'https://product.faa.faurecia-aptoide.com/api/8.20240517/'
 base_http = set_user_agent(httplib2.Http(timeout=30), 'appning-api-python-client/androidpublisher')
 authorized_http = google_auth_httplib2.AuthorizedHttp(credentials, http=base_http)
 
@@ -154,9 +214,20 @@ response = service.monetization().onetimeproducts().batchUpdate(
 
 | Service          | Method | Description |
 |------------------|--------|-------------|
-| Android Publisher | POST   | Batch create/update one-time products (monetization): `applications/{packageName}/oneTimeProducts:batchUpdate` |
+| Android Publisher | POST   | Batch create/update one-time products (monetization): `androidpublisher/v3/applications/{packageName}/oneTimeProducts:batchUpdate` |
 
-The base URL for the Appning product API is typically `https://product.faa.faurecia-aptoide.com/api/8.20240517` (or the version your account uses). Set it via `client_options={'api_endpoint': '...'}` when building the service.
+This is the only `oneTimeProducts` operation Appning implements. See
+[Appning API compatibility](#appning-api-compatibility).
+
+The base URL for the Appning product API is
+`https://product.faa.faurecia-aptoide.com/api/8.20240517` (or the version your
+account uses). Set it via
+`client_options={'api_endpoint': '...'}` when building the service. The client
+appends `androidpublisher/v3/`, so a full request URL is:
+
+```
+https://product.faa.faurecia-aptoide.com/api/8.20240517/androidpublisher/v3/applications/{packageName}/oneTimeProducts:batchUpdate
+```
 
 ## Examples
 
