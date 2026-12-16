@@ -90,7 +90,7 @@ if data.get('clientId'):
     cred_kwargs['client_id'] = data['clientId']
 credentials = JwtBearerCredentials(**cred_kwargs)
 
-custom_endpoint = 'https://product.faa.faurecia-aptoide.com/api/8.20200601/'
+custom_endpoint = 'https://product.faa.faurecia-aptoide.com/api/8.20250801/'
 base_http = set_user_agent(httplib2.Http(timeout=30), 'appning-api-python-client/androidpublisher')
 authorized_http = google_auth_httplib2.AuthorizedHttp(credentials, http=base_http)
 
@@ -156,7 +156,7 @@ response = service.monetization().onetimeproducts().batchUpdate(
 |------------------|--------|-------------|
 | Android Publisher | POST   | Batch create/update one-time products (monetization): `applications/{packageName}/oneTimeProducts:batchUpdate` |
 
-The base URL for the Appning product API is typically `https://product.faa.faurecia-aptoide.com/api/8.20240517` (or the version your account uses). Set it via `client_options={'api_endpoint': '...'}` when building the service.
+The base URL for the Appning product API is typically `https://product.faa.faurecia-aptoide.com/api/8.20250801` (or the version your account uses). Set it via `client_options={'api_endpoint': '...'}` when building the service.
 
 ## Examples
 

@@ -97,7 +97,7 @@ def main():
     # 3. Define custom endpoint (equivalent to PHP's rootUrl)
     # ============================================================
     # Change this to your custom endpoint
-    custom_endpoint = 'http://product.faa.local.faurecia-aptoide.com/api/8.20240517'
+    custom_endpoint = 'https://product.faa.faurecia-aptoide.com/api/8.20250801'
 
     # For standard Google API, use:
     # custom_endpoint = None  # Will use default Google endpoint
